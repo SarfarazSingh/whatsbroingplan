@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoffeeConnect Madrid MVP - Implementation Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">☕</div>
+                    <h1>CoffeeConnect</h1>
+                </div>
+                <div class="subtitle">Madrid MVP Implementation Guide</div>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search documentation..." class="search-input">
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link active" data-section="overview">
+                    <span class="nav-icon">🎯</span>Overview & Vision
+                </a></li>
+                <li><a href="#market" class="nav-link" data-section="market">
+                    <span class="nav-icon">📊</span>Market Research
+                </a></li>
+                <li><a href="#architecture" class="nav-link" data-section="architecture">
+                    <span class="nav-icon">🏗️</span>Technical Architecture
+                </a></li>
+                <li><a href="#roadmap" class="nav-link" data-section="roadmap">
+                    <span class="nav-icon">🗺️</span>Implementation Roadmap
+                </a></li>
+                <li><a href="#code" class="nav-link" data-section="code">
+                    <span class="nav-icon">💻</span>Code Examples
+                </a></li>
+                <li><a href="#api" class="nav-link" data-section="api">
+                    <span class="nav-icon">🔌</span>API Reference
+                </a></li>
+                <li><a href="#ui-ux" class="nav-link" data-section="ui-ux">
+                    <span class="nav-icon">🎨</span>UI/UX Guidelines
+                </a></li>
+                <li><a href="#checklist" class="nav-link" data-section="checklist">
+                    <span class="nav-icon">✅</span>Launch Checklist
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview & Vision Section -->
+            <section id="overview" class="content-section active">
+                <header class="section-header">
+                    <h2>Overview & Vision</h2>
+                    <p>A comprehensive guide to building the CoffeeConnect Madrid MVP</p>
+                </header>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Project Description</h3>
+                        <p>CoffeeConnect is a Madrid-based MVP that matches people for small coffee meetups via weekly interest-based matching. The platform monetizes through a €5 per-event fee and focuses on creating meaningful connections in Madrid's vibrant coffee culture.</p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-number">10</div>
+                                <div class="stat-label">Week Timeline</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">€5</div>
+                                <div class="stat-label">Per Meetup</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">3.2M+</div>
+                                <div class="stat-label">Madrid Metro Area</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Key Features</h3>
+                        <ul class="feature-list">
+                            <li>Weekly interest-based matching algorithm</li>
+                            <li>€5 per-meetup payment model</li>
+                            <li>Real-time group chat functionality</li>
+                            <li>Progressive Web App (PWA) support</li>
+                            <li>GDPR compliant data handling</li>
+                            <li>Comprehensive admin dashboard</li>
+                            <li>Venue partnership integration</li>
+                            <li>Multi-language support (EN/ES)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Target Market</h3>
+                        <div class="target-segments">
+                            <div class="segment">
+                                <h4>MBA Students</h4>
+                                <p>Busy students looking for meaningful connections outside academic circles</p>
+                            </div>
+                            <div class="segment">
+                                <h4>Expats</h4>
+                                <p>International professionals seeking local connections and language practice</p>
+                            </div>
+                            <div class="segment">
+                                <h4>Young Professionals</h4>
+                                <p>Career-focused individuals wanting to expand their network organically</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Success Metrics & KPIs</h3>
+                        <div class="metrics-list">
+                            <div class="metric">
+                                <strong>Time-to-first-value:</strong> Users can sign up and see first invite within 7 days
+                            </div>
+                            <div class="metric">
+                                <strong>Match acceptance rate:</strong> Target 60%+ for weekly invitations
+                            </div>
+                            <div class="metric">
+                                <strong>Show-up rate:</strong> Target 85%+ for confirmed meetups
+                            </div>
+                            <div class="metric">
+                                <strong>User satisfaction:</strong> Target 4.2+ stars average rating
+                            </div>
+                            <div class="metric">
+                                <strong>Revenue:</strong> €5 per successful meetup completion
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Market Research Section -->
+            <section id="market" class="content-section">
+                <header class="section-header">
+                    <h2>Market Research</h2>
+                    <p>Understanding Madrid's social and coffee culture landscape</p>
+                </header>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Competitive Analysis</h3>
+                        <div class="competitor-grid">
+                            <div class="competitor">
+                                <h4>NovaConnect</h4>
+                                <p><strong>Focus:</strong> General social plans</p>
+                                <p><strong>Presence:</strong> Strong in Spain</p>
+                                <div class="status status--warning">Indirect Competitor</div>
+                            </div>
+                            <div class="competitor">
+                                <h4>Meetup</h4>
+                                <p><strong>Focus:</strong> Group events</p>
+                                <p><strong>Presence:</strong> Active in Madrid</p>
+                                <div class="status status--error">Direct Competitor</div>
+                            </div>
+                            <div class="competitor">
+                                <h4>Bumble BFF</h4>
+                                <p><strong>Focus:</strong> Friend matching</p>
+                                <p><strong>Presence:</strong> Popular in big cities</p>
+                                <div class="status status--error">Direct Competitor</div>
+                            </div>
+                            <div class="competitor">
+                                <h4>Language Exchanges</h4>
+                                <p><strong>Focus:</strong> Language practice</p>
+                                <p><strong>Presence:</strong> Very popular in Madrid</p>
+                                <div class="status status--info">Adjacent Market</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Market Opportunity</h3>
+                        <div class="opportunity-stats">
+                            <div class="opportunity-item">
+                                <strong>3.2M+ people</strong> in Madrid metropolitan area
+                            </div>
+                            <div class="opportunity-item">
+                                <strong>€2-4</strong> average coffee price (affordable for target demographic)
+                            </div>
+                            <div class="opportunity-item">
+                                <strong>Strong café culture</strong> with hundreds of third-wave coffee shops
+                            </div>
+                            <div class="opportunity-item">
+                                <strong>High expat population</strong> seeking social connections
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>User Personas</h3>
+                        <div class="personas">
+                            <div class="persona">
+                                <h4>Ana - MBA Student</h4>
+                                <p>24, studying at IE Business School. Looking to practice Spanish and meet locals outside her program. Values efficiency and structured social interactions.</p>
+                            </div>
+                            <div class="persona">
+                                <h4>James - Tech Professional</h4>
+                                <p>29, software engineer from London. Works remotely and wants to expand his professional network while practicing Spanish in casual settings.</p>
+                            </div>
+                            <div class="persona">
+                                <h4>Sofia - Marketing Manager</h4>
+                                <p>27, Madrid native working at a startup. Interested in meeting international professionals and expanding her cultural horizons.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Architecture Section -->
+            <section id="architecture" class="content-section">
+                <header class="section-header">
+                    <h2>Technical Architecture</h2>
+                    <p>Comprehensive system design and technology stack</p>
+                </header>
+                
+                <div class="content-grid">
+                    <div class="content-card full-width">
+                        <h3>System Architecture Diagram</h3>
+                        <div class="diagram-container">
+                            <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/c59f46bf143e2e7ab2fff742ecdc1f62/8175c578-34ff-4133-9769-72728416a1b7/ed30ed44.png" alt="CoffeeConnect MVP Technical Architecture" class="architecture-diagram">
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Tech Stack</h3>
+                        <div class="tech-stack">
+                            <div class="tech-category">
+                                <h4>Frontend</h4>
+                                <ul>
+                                    <li>Next.js 14 App Router</li>
+                                    <li>TypeScript</li>
+                                    <li>React Server Components</li>
+                                    <li>Tailwind CSS</li>
+                                </ul>
+                            </div>
+                            <div class="tech-category">
+                                <h4>Backend</h4>
+                                <ul>
+                                    <li>Next.js API Routes</li>
+                                    <li>Server Actions</li>
+                                    <li>Vercel Cron</li>
+                                    <li>Prisma ORM</li>
+                                </ul>
+                            </div>
+                            <div class="tech-category">
+                                <h4>Database</h4>
+                                <ul>
+                                    <li>Vercel Postgres</li>
+                                    <li>Vercel KV (cache)</li>
+                                </ul>
+                            </div>
+                            <div class="tech-category">
+                                <h4>External Services</h4>
+                                <ul>
+                                    <li>Stripe (payments)</li>
+                                    <li>Pusher (real-time)</li>
+                                    <li>Resend (email)</li>
+                                    <li>Mapbox (maps)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Database Schema Overview</h3>
+                        <div class="schema-overview">
+                            <div class="table-info">
+                                <h4>Core Tables</h4>
+                                <ul>
+                                    <li><strong>User:</strong> Profile, preferences, matching criteria</li>
+                                    <li><strong>Venue:</strong> Coffee shops and meeting locations</li>
+                                    <li><strong>MatchGroup:</strong> Proposed and confirmed meetups</li>
+                                    <li><strong>Invitation:</strong> User invites and payment status</li>
+                                    <li><strong>Feedback:</strong> Post-meetup ratings and comments</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Security & Compliance</h3>
+                        <div class="security-features">
+                            <div class="security-item">
+                                <strong>EU Data Residency:</strong> All data stored in EU region for GDPR compliance
+                            </div>
+                            <div class="security-item">
+                                <strong>Authentication:</strong> NextAuth.js with OAuth providers and magic links
+                            </div>
+                            <div class="security-item">
+                                <strong>Payment Security:</strong> Stripe handles all PCI compliance
+                            </div>
+                            <div class="security-item">
+                                <strong>Rate Limiting:</strong> Vercel KV for API protection
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Implementation Roadmap Section -->
+            <section id="roadmap" class="content-section">
+                <header class="section-header">
+                    <h2>Implementation Roadmap</h2>
+                    <p>10-week development timeline with milestones</p>
+                </header>
+                
+                <div class="content-grid">
+                    <div class="content-card full-width">
+                        <h3>Development Timeline</h3>
+                        <div class="timeline-container">
+                            <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/c59f46bf143e2e7ab2fff742ecdc1f62/57747113-7e96-4175-8954-dcfc634f9e8c/1c349487.png" alt="CoffeeConnect MVP Development Timeline" class="timeline-chart">
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Phase 1: Foundation & Setup (Weeks 1-2)</h3>
+                        <ul class="phase-tasks">
+                            <li>Next.js 14 project setup with TypeScript</li>
+                            <li>Database design and Prisma schema</li>
+                            <li>NextAuth.js authentication implementation</li>
+                            <li>Basic UI components and design system</li>
+                            <li>Vercel deployment pipeline</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Phase 2: Core Features (Weeks 3-4)</h3>
+                        <ul class="phase-tasks">
+                            <li>User onboarding questionnaire flow</li>
+                            <li>Profile management system</li>
+                            <li>Venue management and mapping</li>
+                            <li>Admin dashboard foundation</li>
+                            <li>Email system setup with Resend</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Phase 3: Matching & Payments (Weeks 5-6)</h3>
+                        <ul class="phase-tasks">
+                            <li>Weekly matching algorithm implementation</li>
+                            <li>Stripe payment integration</li>
+                            <li>Invitation system and notifications</li>
+                            <li>Cron job setup for automated matching</li>
+                            <li>Payment webhook handling</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Phase 4: Real-time & Polish (Weeks 7-8)</h3>
+                        <ul class="phase-tasks">
+                            <li>Pusher chat integration</li>
+                            <li>PWA manifest and service worker</li>
+                            <li>Feedback and rating system</li>
+                            <li>GDPR compliance features</li>
+                            <li>Performance optimization</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Phase 5: Testing & Launch (Weeks 9-10)</h3>
+                        <ul class="phase-tasks">
+                            <li>Comprehensive testing and QA</li>
+                            <li>Performance and security audits</li>
+                            <li>Production deployment</li>
+                            <li>Beta user onboarding</li>
+                            <li>Launch preparation and monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Code Examples Section -->
+            <section id="code" class="content-section">
+                <header class="section-header">
+                    <h2>Code Examples</h2>
+                    <p>Key implementation files and code snippets</p>
+                </header>
+                
+                <div class="content-grid">
+                    <div class="content-card full-width">
+                        <h3>Prisma Schema</h3>
+                        <div class="code-container">
+                            <button class="copy-btn" data-code="prisma-schema">Copy</button>
+                            <pre><code id="prisma-schema" class="language-javascript">// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  avatarUrl     String?
+  languageCodes String[] // ["en","es"]
+  ageGroup      String?  // "18-22","23-29","30-39","40+"
+  roles         Role[]   @default(["USER"])
+  
+  // Personality / matching
+  interests     String[] // canonical slugs: ["art","tech","food"]
+  socialIntent  String[] // ["friends","networking","language"]
+  energyLevel   Int?     // 1..5
+  meetupStyle   String?  // "1on1","small_group","either"
+  availability  String[] // ["week_morn","week_aft","week_eve"]
+  
+  verified      Boolean  @default(false)
+  stripeCustId  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  invitations   Invitation[]
+  feedback      Feedback[]
+}
+
+enum Role { USER ADMIN }
+
+model Venue {
+  id          String      @id @default(cuid())
+  name        String
+  address     String
+  lat         Float?
+  lng         Float?
+  neighborhood String?
+  active      Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  matchGroups MatchGroup[]
+}
+
+model MatchGroup {
+  id          String   @id @default(cuid())
+  status      String   // "PROPOSED" | "CONFIRMED" | "CANCELLED"
+  topicTags   String[]
+  scheduledAt DateTime
+  venueId     String
+  venue       Venue    @relation(fields: [venueId], references: [id])
+  chatId      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  invitations Invitation[]
+  feedback    Feedback[]
+}</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card full-width">
+                        <h3>Matching Algorithm</h3>
+                        <div class="code-container">
+                            <button class="copy-btn" data-code="matching-algo">Copy</button>
+                            <pre><code id="matching-algo" class="language-javascript">// lib/matching/algorithm.ts
+export async function runWeeklyMatching() {
+  const eligibleUsers = await prisma.user.findMany({
+    where: {
+      verified: true,
+      openToMatch: true,
+      lastMatchedAt: {
+        lt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) // 7 days ago
+      }
+    }
+  });
+
+  const groups = createMatchGroups(eligibleUsers);
+  
+  for (const group of groups) {
+    const venue = await selectOptimalVenue(group);
+    const topicTags = generateTopicTags(group);
+    
+    const matchGroup = await prisma.matchGroup.create({
+      data: {
+        status: 'PROPOSED',
+        topicTags,
+        scheduledAt: getNextWeekSlot(),
+        venueId: venue.id,
+        invitations: {
+          create: group.map(user => ({
+            userId: user.id,
+            status: 'SENT',
+            priceCents: 500
+          }))
+        }
+      }
+    });
+    
+    await sendInvitationEmails(matchGroup);
+  }
+}
+
+function createMatchGroups(users: User[]): User[][] {
+  const groups: User[][] = [];
+  const used = new Set<string>();
+  
+  for (const user of users) {
+    if (used.has(user.id)) continue;
+    
+    const compatibleUsers = findCompatibleUsers(user, users, used);
+    if (compatibleUsers.length >= 2) {
+      const group = [user, ...compatibleUsers.slice(0, 2)];
+      group.forEach(u => used.add(u.id));
+      groups.push(group);
+    }
+  }
+  
+  return groups;
+}</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card full-width">
+                        <h3>Stripe Payment Integration</h3>
+                        <div class="code-container">
+                            <button class="copy-btn" data-code="stripe-payment">Copy</button>
+                            <pre><code id="stripe-payment" class="language-javascript">// app/api/invitations/[id]/accept/route.ts
+import { stripe } from '@/lib/stripe';
+import { prisma } from '@/lib/prisma';
+
+export async function POST(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
+  const session = await getServerSession();
+  if (!session?.user) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const invitation = await prisma.invitation.findUnique({
+    where: { id: params.id },
+    include: { matchGroup: { include: { venue: true } } }
+  });
+
+  if (!invitation || invitation.userId !== session.user.id) {
+    return NextResponse.json({ error: 'Not found' }, { status: 404 });
+  }
+
+  try {
+    const checkoutSession = await stripe.checkout.sessions.create({
+      payment_method_types: ['card'],
+      line_items: [{
+        price_data: {
+          currency: 'eur',
+          product_data: {
+            name: `Coffee Meetup - ${invitation.matchGroup.venue.name}`,
+            description: `${invitation.matchGroup.topicTags.join(', ')}`,
+          },
+          unit_amount: invitation.priceCents,
+        },
+        quantity: 1,
+      }],
+      mode: 'payment',
+      success_url: `${process.env.NEXT_PUBLIC_URL}/invitations/${invitation.id}/success`,
+      cancel_url: `${process.env.NEXT_PUBLIC_URL}/invitations/${invitation.id}`,
+      metadata: {
+        invitationId: invitation.id,
+        userId: session.user.id,
+      },
+    });
+
+    return NextResponse.json({ 
+      checkoutUrl: checkoutSession.url 
+    });
+  } catch (error) {
+    return NextResponse.json(
+      { error: 'Payment setup failed' }, 
+      { status: 500 }
+    );
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Reference Section -->
+            <section id="api" class="content-section">
+                <header class="section-header">
+                    <h2>API Reference</h2>
+                    <p>Complete API documentation with examples</p>
+                </header>
+                
+                <div class="content-grid">
+                    <div class="api-endpoints">
+                        <div class="api-endpoint">
+                            <div class="api-method post">POST</div>
+                            <div class="api-path">/api/onboarding</div>
+                            <div class="api-description">Complete user onboarding questionnaire</div>
+                            <div class="api-details">
+                                <h4>Request Body</h4>
+                                <pre><code class="language-json">{
+  "interests": ["tech", "art", "food"],
+  "socialIntent": ["networking", "friends"],
+  "availability": ["week_eve", "weekend"],
+  "ageGroup": "23-29",
+  "languageCodes": ["en", "es"],
+  "energyLevel": 4,
+  "meetupStyle": "small_group"
+}</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <div class="api-method get">GET</div>
+                            <div class="api-path">/api/me</div>
+                            <div class="api-description">Get user profile and current invitations</div>
+                            <div class="api-details">
+                                <h4>Response</h4>
+                                <pre><code class="language-json">{
+  "user": {
+    "id": "user_123",
+    "name": "Ana García",
+    "email": "ana@example.com",
+    "verified": true,
+    "interests": ["tech", "art"]
+  },
+  "invitations": [
+    {
+      "id": "inv_456",
+      "status": "SENT",
+      "matchGroup": {
+        "scheduledAt": "2024-11-07T19:00:00Z",
+        "venue": {
+          "name": "Café Alba",
+          "address": "Calle Malasaña 15"
+        },
+        "topicTags": ["Tech", "Art"]
+      }
+    }
+  ]
+}</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <div class="api-method post">POST</div>
+                            <div class="api-path">/api/invitations/:id/accept</div>
+                            <div class="api-description">Accept invitation and initiate payment</div>
+                            <div class="api-details">
+                                <h4>Response</h4>
+                                <pre><code class="language-json">{
+  "checkoutUrl": "https://checkout.stripe.com/pay/..."
+}</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <div class="api-method post">POST</div>
+                            <div class="api-path">/api/stripe/webhook</div>
+                            <div class="api-description">Handle Stripe payment webhooks</div>
+                            <div class="api-details">
+                                <h4>Webhook Events</h4>
+                                <ul>
+                                    <li><code>payment_intent.succeeded</code> - Mark invitation as paid</li>
+                                    <li><code>payment_intent.payment_failed</code> - Handle payment failure</li>
+                                    <li><code>charge.dispute.created</code> - Handle disputes</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <div class="api-method post">POST</div>
+                            <div class="api-path">/api/chat/:groupId/message</div>
+                            <div class="api-description">Send message to group chat</div>
+                            <div class="api-details">
+                                <h4>Request Body</h4>
+                                <pre><code class="language-json">{
+  "message": "Looking forward to meeting everyone!",
+  "type": "text"
+}</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="api-endpoint">
+                            <div class="api-method post">POST</div>
+                            <div class="api-path">/api/cron/match</div>
+                            <div class="api-description">Weekly matching cron job (protected)</div>
+                            <div class="api-details">
+                                <h4>Headers</h4>
+                                <pre><code>Authorization: Bearer CRON_SECRET</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- UI/UX Guidelines Section -->
+            <section id="ui-ux" class="content-section">
+                <header class="section-header">
+                    <h2>UI/UX Guidelines</h2>
+                    <p>Design system and user experience specifications</p>
+                </header>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Design Principles</h3>
+                        <div class="design-principles">
+                            <div class="principle">
+                                <h4>Human & Warm</h4>
+                                <p>Create authentic connections through thoughtful, personal design</p>
+                            </div>
+                            <div class="principle">
+                                <h4>Low-Pressure</h4>
+                                <p>Reduce anxiety with clear expectations and gentle onboarding</p>
+                            </div>
+                            <div class="principle">
+                                <h4>Frictionless</h4>
+                                <p>Minimize choices, provide clear defaults, streamline flows</p>
+                            </div>
+                            <div class="principle">
+                                <h4>Trust-Forward</h4>
+                                <p>Public venues, verified badges, transparent safety measures</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Color Palette</h3>
+                        <div class="color-palette">
+                            <div class="color-swatch" style="background-color: #6B4F3B;">
+                                <div class="color-info">
+                                    <div class="color-name">Coffee Brown</div>
+                                    <div class="color-hex">#6B4F3B</div>
+                                </div>
+                            </div>
+                            <div class="color-swatch" style="background-color: #F7F1E8;">
+                                <div class="color-info">
+                                    <div class="color-name">Cream</div>
+                                    <div class="color-hex">#F7F1E8</div>
+                                </div>
+                            </div>
+                            <div class="color-swatch" style="background-color: #2E6F5E;">
+                                <div class="color-info">
+                                    <div class="color-name">Forest</div>
+                                    <div class="color-hex">#2E6F5E</div>
+                                </div>
+                            </div>
+                            <div class="color-swatch" style="background-color: #1F2937;">
+                                <div class="color-info">
+                                    <div class="color-name">Ink</div>
+                                    <div class="color-hex">#1F2937</div>
+                                </div>
+                            </div>
+                            <div class="color-swatch" style="background-color: #FF6B6B;">
+                                <div class="color-info">
+                                    <div class="color-name">Coral</div>
+                                    <div class="color-hex">#FF6B6B</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card full-width">
+                        <h3>Screen Wireframes</h3>
+                        <div class="wireframes-grid">
+                            <div class="wireframe">
+                                <h4>Home Screen</h4>
+                                <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/017c34cc-22ed-42c7-a304-117871fe4a8e.png" alt="CoffeeConnect Home Screen Wireframe" class="wireframe-image">
+                            </div>
+                            <div class="wireframe">
+                                <h4>Onboarding Flow</h4>
+                                <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/44ad4f72-d714-4c92-bf9c-ee99c0480190.png" alt="CoffeeConnect Onboarding Questionnaire" class="wireframe-image">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Typography</h3>
+                        <div class="typography-samples">
+                            <div class="type-sample">
+                                <h1>Heading 1 - Inter Semibold 32px</h1>
+                            </div>
+                            <div class="type-sample">
+                                <h2>Heading 2 - Inter Semibold 24px</h2>
+                            </div>
+                            <div class="type-sample">
+                                <h3>Heading 3 - Inter Semibold 20px</h3>
+                            </div>
+                            <div class="type-sample">
+                                <p>Body text - Inter Regular 16px with comfortable line height for optimal readability.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card">
+                        <h3>Component Library</h3>
+                        <div class="component-examples">
+                            <div class="component-example">
+                                <h4>Primary Button</h4>
+                                <button class="btn btn--primary">Accept & Pay €5</button>
+                            </div>
+                            <div class="component-example">
+                                <h4>Secondary Button</h4>
+                                <button class="btn btn--secondary">Can't make it</button>
+                            </div>
+                            <div class="component-example">
+                                <h4>Status Indicators</h4>
+                                <div class="status-examples">
+                                    <span class="status status--success">Confirmed</span>
+                                    <span class="status status--warning">Pending</span>
+                                    <span class="status status--error">Expired</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Launch Checklist Section -->
+            <section id="checklist" class="content-section">
+                <header class="section-header">
+                    <h2>Launch Checklist</h2>
+                    <p>Comprehensive pre-launch and go-live tasks</p>
+                </header>
+                
+                <div class="content-grid">
+                    <div class="checklist-progress">
+                        <h3>Overall Progress</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <span id="completed-tasks">0</span> of <span id="total-tasks">47</span> tasks completed
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-section">
+                        <h3>🏗️ Development Tasks</h3>
+                        <div class="checklist-items">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Set up Next.js 14 project with TypeScript</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Implement Prisma schema and migrations</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Configure NextAuth.js with OAuth providers</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Build user onboarding questionnaire</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Implement matching algorithm</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Integrate Stripe payment system</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Set up Pusher real-time chat</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Configure Resend email service</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Build admin dashboard</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Implement PWA features</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-section">
+                        <h3>🧪 Testing & QA</h3>
+                        <div class="checklist-items">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Unit tests for matching algorithm</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Integration tests for payment flow</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>End-to-end user journey testing</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Mobile responsiveness testing</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>PWA installation testing</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Payment webhook testing</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Email delivery testing</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Chat functionality testing</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-section">
+                        <h3>🔒 Security & Compliance</h3>
+                        <div class="checklist-items">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>GDPR compliance audit</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Privacy policy and terms of service</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Data export/deletion functionality</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Security headers configuration</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Rate limiting implementation</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Content moderation system</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>EU data residency verification</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-section">
+                        <h3>🚀 Deployment & Infrastructure</h3>
+                        <div class="checklist-items">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Vercel production deployment</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Environment variables configuration</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Domain and SSL setup</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Database production setup</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Cron job configuration</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Monitoring and alerting setup</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Backup and recovery procedures</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-section">
+                        <h3>📊 Analytics & Monitoring</h3>
+                        <div class="checklist-items">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>PostHog analytics integration</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Vercel Analytics setup</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Error tracking with Sentry</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Performance monitoring</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>User behavior tracking events</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Revenue and conversion tracking</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-section">
+                        <h3>🎯 Launch Preparation</h3>
+                        <div class="checklist-items">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Beta user recruitment</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Venue partnerships in Madrid</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Customer support setup</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Launch announcement materials</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Social media presence</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>App store submissions (if applicable)</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Press kit and media outreach</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-section">
+                        <h3>📋 Go-Live Tasks</h3>
+                        <div class="checklist-items">
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Final production smoke tests</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Database seeding with venues</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>First weekly matching batch setup</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Launch announcement</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>Monitor initial user signups</span>
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox" class="checklist-checkbox">
+                                <span>First day support coverage</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+filename,type,content
+schema.prisma,Database Schema,"
+// prisma/schema.prisma
+
+generator client {
+  provider = ""prisma-client-js""
+}
+
+datasource db {
+  provider = ""postgresql""
+  url      = env(""DATABASE_URL"")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  avatarUrl     String?
+  languageCodes String[] // [""en"",""es""]
+  ageGroup      String?  // ""18-22"",""23-29"",""30-39"",""40+""
+  roles         Role[]   @default([USER])
+
+  // Personality / matching
+  interests     String[] // canon..."
+next.config.js,Configuration,"
+// next.config.js
+
+import withPWA from 'next-pwa';
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  experimental: {
+    serverActions: true,
+  },
+  images: {
+    domains: ['images.unsplash.com', 'vercel-blob.com'],
+  },
+};
+
+export default withPWA({
+  dest: 'public',
+  disable: process.env.NODE_ENV === 'development',
+  register: true,
+  skipWaiting: true,
+  runtimeCaching: [
+    {
+      urlPattern: /^https?.*/,
+      handler: 'NetworkFirst',
+      options: {
+        cacheName: 'o..."
+manifest.json,PWA Manifest,"{
+  ""name"": ""CoffeeConnect Madrid"",
+  ""short_name"": ""CoffeeConnect"",
+  ""description"": ""Find your next conversation over coffee in Madrid"",
+  ""start_url"": ""/"",
+  ""display"": ""standalone"",
+  ""background_color"": ""#F7F1E8"",
+  ""theme_color"": ""#6B4F3B"",
+  ""orientation"": ""portrait-primary"",
+  ""icons"": [
+    {
+      ""src"": ""/icons/icon-72x72.png"",
+      ""sizes"": ""72x72"",
+      ""type"": ""image/png"",
+      ""purpose"": ""maskable any""
+    },
+    {
+      ""src"": ""/icons/icon-96x96.png"",
+      ""sizes"": ""96x96"",
+ ..."
+.env.example,Environment Variables,"
+# Database
+DATABASE_URL=""postgresql://username:password@localhost:5432/coffeeconnect""
+
+# Next Auth
+NEXTAUTH_SECRET=""your-secret-key-here""
+NEXTAUTH_URL=""http://localhost:3000""
+
+# Auth Providers
+GOOGLE_CLIENT_ID=""your-google-client-id""
+GOOGLE_CLIENT_SECRET=""your-google-client-secret""
+APPLE_ID=""your-apple-id""
+APPLE_SECRET=""your-apple-secret""
+
+# Stripe
+STRIPE_PUBLISHABLE_KEY=""pk_test_...""
+STRIPE_SECRET_KEY=""sk_test_...""
+STRIPE_WEBHOOK_SECRET=""whsec_...""
+
+# Pusher/Ably
+PUSHER_APP_ID=""your-pusher-app..."
+onboarding.ts,Server Action,"
+// app/lib/actions/onboarding.ts
+
+'use server';
+
+import { redirect } from 'next/navigation';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
+import { prisma } from '@/lib/prisma';
+import { z } from 'zod';
+
+const OnboardingSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  languageCodes: z.array(z.string()).min(1, 'Select at least one language'),
+  ageGroup: z.enum(['18-22', '23-29', '30-39', '40+']),
+  availability: z.a..."
+match-cron.ts,Cron Job,"
+// app/api/cron/match/route.ts
+
+import { NextRequest, NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+import { sendInviteEmail } from '@/lib/email';
+
+export async function POST(request: NextRequest) {
+  try {
+    // Verify cron secret
+    const authHeader = request.headers.get('authorization');
+    if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    console.log('Starting weekly..."
+payment.ts,Payment Integration,"
+// app/lib/actions/payment.ts
+
+'use server';
+
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/lib/auth';
+import { prisma } from '@/lib/prisma';
+import Stripe from 'stripe';
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+  apiVersion: '2023-10-16',
+});
+
+export async function acceptInvitation(invitationId: string) {
+  const session = await getServerSession(authOptions);
+
+  if (!session?.user?.id) {
+    throw new Error('Unauthorized');
+  }
+
+  try {
+    //..."
